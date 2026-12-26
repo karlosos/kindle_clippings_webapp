@@ -32,7 +32,7 @@ const HighlightsPage = () => {
             }));
 
         return bookTitle ? filteredHighlights.reverse() : filteredHighlights;
-    }, [highlightsEntries]);
+    }, [highlightsEntries, bookTitle]);
 
     return (
         <HighlightsList
