@@ -95,60 +95,6 @@ const HighlightItem = ({
         dispatch(toggleDeleted(highlightInfo.id));
     };
 
-    const LikeButton = () => (
-        <>
-            <ActionIcon>
-                <BookmarkPlusIcon size={16} />
-            </ActionIcon>
-            Like
-        </>
-    );
-
-    const UnlikeButton = () => (
-        <>
-            <ActionIcon>
-                <BookmarkMinusIcon size={16} />
-            </ActionIcon>
-            Unlike
-        </>
-    );
-
-    const DeleteButton = () => (
-        <>
-            <ActionIcon>
-                <Trash2Icon size={16} />
-            </ActionIcon>
-            Delete
-        </>
-    );
-
-    const RestoreButton = () => (
-        <>
-            <ActionIcon>
-                <RotateCwIcon size={16} name="redo" />
-            </ActionIcon>
-            Restore
-        </>
-    );
-
-    const CopyButton = () => (
-        <Copy onClick={onCopyClick}>
-            <ActionIcon>
-                <CopyIcon size={16} />
-            </ActionIcon>
-            Copy
-        </Copy>
-    );
-
-    const CopiedButton = () => (
-        <Copy onClick={onCopyClick}>
-            <ActionIcon>
-                <CopyCheckIcon size={16} />
-            </ActionIcon>
-            Copied!
-        </Copy>
-    );
-
     return (
         <Item>
             {isBookInfoVisible && (
@@ -163,16 +109,36 @@ const HighlightItem = ({
             <HighlightInfo>
                 <Favourite onClick={onLikeClick}>
                     {highlightInfo.favourite === false ? (
-                        <LikeButton />
+                        <>
+                            <ActionIcon>
+                                <BookmarkPlusIcon size={16} />
+                            </ActionIcon>
+                            Like
+                        </>
                     ) : (
-                        <UnlikeButton />
+                        <>
+                            <ActionIcon>
+                                <BookmarkMinusIcon size={16} />
+                            </ActionIcon>
+                            Unlike
+                        </>
                     )}
                 </Favourite>
                 <Delete onClick={onDeleteClick}>
                     {highlightInfo.deleted === false ? (
-                        <DeleteButton />
+                        <>
+                            <ActionIcon>
+                                <Trash2Icon size={16} />
+                            </ActionIcon>
+                            Delete
+                        </>
                     ) : (
-                        <RestoreButton />
+                        <>
+                            <ActionIcon>
+                                <RotateCwIcon size={16} name="redo" />
+                            </ActionIcon>
+                            Restore
+                        </>
                     )}
                 </Delete>
                 <Date>
@@ -190,7 +156,16 @@ const HighlightItem = ({
                         {highlightInfo.location}
                     </Location>
                 )}
-                {copied ? <CopiedButton /> : <CopyButton />}
+                <Copy onClick={onCopyClick}>
+                    <ActionIcon>
+                        {copied ? (
+                            <CopyCheckIcon size={16} />
+                        ) : (
+                            <CopyIcon size={16} />
+                        )}
+                    </ActionIcon>
+                    {copied ? 'Copied!' : 'Copy'}
+                </Copy>
             </HighlightInfo>
         </Item>
     );

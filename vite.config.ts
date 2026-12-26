@@ -26,11 +26,10 @@ export default defineConfig({
         rules: {
             'typescript/no-explicit-any': 'error',
             'react/rules-of-hooks': 'error',
-            // Known findings in older code. Fix them, then raise to 'error'.
-            'react/exhaustive-deps': 'warn',
-            'react/refs': 'warn',
-            'react/set-state-in-effect': 'warn',
-            'react/static-components': 'warn',
+            'react/exhaustive-deps': 'error',
+            'react/refs': 'error',
+            'react/set-state-in-effect': 'error',
+            'react/static-components': 'error',
             'vite-plus/prefer-vite-plus-imports': 'error',
             'vite-plus/vitest-matcher-types': 'error',
         },

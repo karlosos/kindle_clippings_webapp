@@ -1,7 +1,7 @@
 import Fuse from 'fuse.js';
 import { throttle } from 'lodash';
 import { BookIcon } from 'lucide-react';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Input, Menu, type MenuItemProps } from 'semantic-ui-react';
 
@@ -29,38 +29,18 @@ interface BooksSectionProps {
 const BooksSection = ({ handleItemClick, activeItem }: BooksSectionProps) => {
     const books = useAppSelector((state) => state.clippings.books);
 
-    const fuse = useRef(
-        new Fuse(books, {
-            includeScore: true,
-            keys: ['title', 'author'],
-        }),
+    const [query, setQuery] = useState('');
+    const throttledSetQuery = useMemo(() => throttle(setQuery, 300), []);
+
+    const fuse = useMemo(
+        () =>
+            new Fuse(books, { includeScore: true, keys: ['title', 'author'] }),
+        [books],
     );
-
-    const [searchData, setSearchData] = useState(initialData(books));
-
-    useEffect(() => {
-        setSearchData(initialData(books));
-        fuse.current = new Fuse(books, {
-            includeScore: true,
-            keys: ['title', 'author'],
-        });
-    }, [books]);
-
-    // eslint-disable-next-line no-shadow
-    const searchBooks = (query: string, books: Book[]) => {
-        // Books were old because we used Memo!
-        // To have the most recent books props we need to pass them as an argument
-        // or probably store them in ref
-        if (!query) {
-            setSearchData(initialData(books));
-            return;
-        }
-
-        const result = fuse.current.search(query);
-        setSearchData(result);
-    };
-
-    const throttledSearch = useMemo(() => throttle(searchBooks, 300), []);
+    const searchData = useMemo(
+        () => (query ? fuse.search(query) : initialData(books)),
+        [query, fuse, books],
+    );
 
     return (
         <BooksSectionWrapper>
@@ -69,7 +49,7 @@ const BooksSection = ({ handleItemClick, activeItem }: BooksSectionProps) => {
                     <Input
                         icon={{ name: 'search', circular: true, link: true }}
                         placeholder="Search book"
-                        onChange={(e) => throttledSearch(e.target.value, books)}
+                        onChange={(e) => throttledSetQuery(e.target.value)}
                     />
                 </Menu.Item>
                 <BooksList>

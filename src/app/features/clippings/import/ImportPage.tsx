@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Button } from 'semantic-ui-react';
 
@@ -23,15 +23,6 @@ const quoteStatistics = (quotes: Quotes): HighlightsStatistics => {
 };
 
 const ImportPage = () => {
-    const {
-        acceptedFiles,
-        getRootProps,
-        getInputProps,
-        isDragActive,
-        isDragAccept,
-        isDragReject,
-    } = useDropzone({ maxFiles: 1 });
-
     const quotes = useAppSelector((state) => state.clippings.quotes);
     const dispatch = useAppDispatch();
     // eslint-disable-next-line no-shadow
@@ -39,14 +30,18 @@ const ImportPage = () => {
         dispatch(concat(quotes));
     };
 
-    const backupImportInput = useRef<HTMLInputElement>(null);
+    const {
+        getRootProps,
+        getInputProps,
+        isDragActive,
+        isDragAccept,
+        isDragReject,
+    } = useDropzone({
+        maxFiles: 1,
+        onDropAccepted: ([file]) => parseFile(file, setQuotes),
+    });
 
-    useEffect(() => {
-        if (acceptedFiles.length > 0) {
-            const file = acceptedFiles[0];
-            parseFile(file, setQuotes);
-        }
-    }, [acceptedFiles]);
+    const backupImportInput = useRef<HTMLInputElement>(null);
 
     const onClearButtonClick = () => {
         dispatch(clear());
