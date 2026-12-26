@@ -20,7 +20,7 @@
         "react-toastify": "^10.0.5",
         "semantic-ui-css": "^2.5.0",
         "semantic-ui-react": "^2.1.5",
-        "styled-components": "^6.1.8",
+        "styled-components": "^6.7.0",
         "uuid": "^9.0.1"
     },
     "scripts": {
