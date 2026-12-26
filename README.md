@@ -71,4 +71,6 @@ Staged files are checked before every commit.
 
 ## Deployment
 
+The version in the About dialog comes from git when the app is built: the tag of the current commit (`v0.1.0`), or the last tag and the commit id (`v0.1.0-b4731cc`). To release a version, push the tag together with the commit, so the deployed build can see it.
+
 Application is automatically deployed to GithubPages using `.github/workflows/main.yml` workflow.

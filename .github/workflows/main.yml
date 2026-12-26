@@ -12,6 +12,9 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
+              with:
+                  # the app version comes from git tags, so all history is needed
+                  fetch-depth: 0
 
             - name: Set up Vite+ and install dependencies
               uses: voidzero-dev/setup-vp@v1.23.2
