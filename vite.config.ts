@@ -60,9 +60,9 @@ export default defineConfig({
     test: {
         environment: 'jsdom',
         globals: true,
-        setupFiles: './src/setupTests.js',
+        setupFiles: './src/setupTests.ts',
         coverage: {
-            include: ['src/**/*.{js,jsx}'],
+            include: ['src/**/*.{ts,tsx}'],
             reporter: ['text', 'html', 'lcov'],
         },
     },
