@@ -1,49 +1,52 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Button } from 'semantic-ui-react';
 
-import { useAppDispatch } from '../../hooks';
-import { setActiveSidebarItem } from '../../layout/sidebar/sidebarSlice';
-import { clear, loadBackup } from '../clippings/clippingsSlice';
-import { HeaderStyled, Wrapper } from './Demo.style';
-import { clippings } from './demoClippings';
+import { useAppSelector } from '../../hooks';
+import {
+    Buttons,
+    Description,
+    Page,
+    PageTitle,
+    Row,
+    RowText,
+} from '../../layout/Page.style';
+import { selectIsLibraryEmpty } from '../clippings/clippingsSlice';
+import DeleteAllData from '../clippings/DeleteAllData';
+import useLoadDemo from './useLoadDemo';
 
-const ImportPage = () => {
-    const dispatch = useAppDispatch();
-    const navigate = useNavigate();
-
-    const onDemoLoad = () => {
-        dispatch(loadBackup(clippings));
-        dispatch(setActiveSidebarItem('dashboard'));
-        void navigate('/');
-    };
-
-    const onClearButtonClick = () => {
-        dispatch(clear());
-    };
+const Demo = () => {
+    const isLibraryEmpty = useAppSelector(selectIsLibraryEmpty);
+    const onDemoLoad = useLoadDemo();
 
     return (
-        <Wrapper>
-            <HeaderStyled as="h1">Demo data</HeaderStyled>
-            <p>
-                If you want to load demo data and you only want to check how
-                this app works, then use the button below.
-            </p>
-            <Button positive onClick={onDemoLoad}>
-                Load demo data
-            </Button>
+        <Page>
+            <PageTitle>Demo data</PageTitle>
+            <Row>
+                <RowText>
+                    <Description>
+                        Load a few sample books to see how the app works without
+                        your own clippings.
+                        {!isLibraryEmpty && (
+                            <>
+                                {' '}
+                                <strong>
+                                    This replaces the highlights you have now.
+                                </strong>
+                            </>
+                        )}
+                    </Description>
+                </RowText>
+                <Buttons>
+                    {' '}
+                    <Button positive onClick={onDemoLoad}>
+                        Load demo data
+                    </Button>
+                </Buttons>
+            </Row>
 
-            <HeaderStyled as="h1">Delete all data</HeaderStyled>
-            <p>
-                If you want to delete all local data. This will remove all
-                highlights, favourites, etc. There is no going back if you do
-                not have a backup.
-            </p>
-            <Button negative onClick={onClearButtonClick}>
-                Delete everything
-            </Button>
-        </Wrapper>
+            <DeleteAllData />
+        </Page>
     );
 };
 
-export default ImportPage;
+export default Demo;

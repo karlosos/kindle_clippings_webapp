@@ -4,12 +4,22 @@ import { useDropzone } from 'react-dropzone';
 import { Button } from 'semantic-ui-react';
 
 import { useAppDispatch, useAppSelector } from '../../../hooks';
+import {
+    Buttons,
+    Description,
+    Page,
+    PageTitle,
+    Row,
+    RowText,
+    Section,
+    SectionTitle,
+} from '../../../layout/Page.style';
 import { loadState, type SavedState } from '../../../localStorage';
-import { clear, concat, loadBackup } from '../clippingsSlice';
+import { concat, loadBackup, selectIsLibraryEmpty } from '../clippingsSlice';
+import DeleteAllData from '../DeleteAllData';
 import type { Quotes } from '../types';
 import DragDropContainer from './DragDropContainer';
 import ImportedCount, { type HighlightsStatistics } from './ImportedCount';
-import { HeaderStyled, Wrapper } from './ImportPage.style';
 import { parseFile } from './parseClippings';
 
 const quoteStatistics = (quotes: Quotes): HighlightsStatistics => {
@@ -24,6 +34,7 @@ const quoteStatistics = (quotes: Quotes): HighlightsStatistics => {
 
 const ImportPage = () => {
     const quotes = useAppSelector((state) => state.clippings.quotes);
+    const isLibraryEmpty = useAppSelector(selectIsLibraryEmpty);
     const dispatch = useAppDispatch();
     // eslint-disable-next-line no-shadow
     const setQuotes = (quotes: Quotes | undefined) => {
@@ -42,10 +53,6 @@ const ImportPage = () => {
     });
 
     const backupImportInput = useRef<HTMLInputElement>(null);
-
-    const onClearButtonClick = () => {
-        dispatch(clear());
-    };
 
     const onBackupButtonClick = () => {
         const appState = loadState();
@@ -86,8 +93,8 @@ const ImportPage = () => {
     };
 
     return (
-        <Wrapper>
-            <HeaderStyled as="h1">Import</HeaderStyled>
+        <Page>
+            <PageTitle>Import</PageTitle>
             <DragDropContainer
                 getRootProps={getRootProps}
                 getInputProps={getInputProps}
@@ -95,33 +102,43 @@ const ImportPage = () => {
                 isDragAccept={isDragAccept}
                 isDragReject={isDragReject}
             />
-            {quotes !== undefined && (
+            {!isLibraryEmpty && (
                 <ImportedCount highlightsStatistics={quoteStatistics(quotes)} />
             )}
-            <HeaderStyled as="h1">Backup</HeaderStyled>
-            <p>If you want to backup/export all data to .json file.</p>
-            <Button positive onClick={onBackupButtonClick}>
-                Backup
-            </Button>
-            <Button onClick={onBackupImportClick}>Import backup</Button>
-            <input
-                ref={backupImportInput}
-                onChange={onBackupFileChange}
-                style={{ display: 'none' }}
-                type="file"
-                id="my_file"
-            />
+            <Section>
+                <Row>
+                    <RowText>
+                        <SectionTitle>Backup</SectionTitle>
+                        <Description>
+                            Save all your highlights and favourites to a file,
+                            or restore them from one. Restoring replaces
+                            everything you have now.
+                        </Description>
+                    </RowText>
+                    <Buttons>
+                        <Button
+                            positive
+                            disabled={isLibraryEmpty}
+                            onClick={onBackupButtonClick}
+                        >
+                            Download backup
+                        </Button>
+                        <Button onClick={onBackupImportClick}>
+                            Restore from backup
+                        </Button>
+                    </Buttons>
+                </Row>
+                <input
+                    ref={backupImportInput}
+                    onChange={onBackupFileChange}
+                    style={{ display: 'none' }}
+                    type="file"
+                    id="my_file"
+                />
+            </Section>
 
-            <HeaderStyled as="h1">Delete all data</HeaderStyled>
-            <p>
-                If you want to delete all local data. This will remove all
-                highlights, favourites, etc. There is no going back if you do
-                not have a backup.
-            </p>
-            <Button negative onClick={onClearButtonClick}>
-                Delete everything
-            </Button>
-        </Wrapper>
+            <DeleteAllData />
+        </Page>
     );
 };
 

@@ -1,6 +1,11 @@
+import { TrashIcon } from 'lucide-react';
 import React from 'react';
 
 import { useAppSelector } from '../../../../hooks';
+import { selectIsLibraryEmpty } from '../../clippingsSlice';
+import EmptyLibrary from '../../empty-state/EmptyLibrary';
+import EmptyState from '../../empty-state/EmptyState';
+import EmptyStateLink from '../../empty-state/EmptyStateLink';
 import HighlightsList from '../HighlightsList';
 
 const DeletedPage = () => {
@@ -22,11 +27,31 @@ const DeletedPage = () => {
         deleted: q[1].deleted,
     }));
 
+    const isLibraryEmpty = useAppSelector(selectIsLibraryEmpty);
+
     return (
         <HighlightsList
             title="Deleted"
             highlights={highlights}
             bookInfoVisible
+            emptyState={
+                isLibraryEmpty ? (
+                    <EmptyLibrary icon={TrashIcon} title="Nothing deleted" />
+                ) : (
+                    <EmptyState
+                        icon={TrashIcon}
+                        title="Nothing deleted"
+                        description="Highlights you delete are kept here, so you can restore them if you change your mind."
+                    >
+                        <EmptyStateLink
+                            to="/highlights"
+                            sidebarItem="allhighlights"
+                        >
+                            Browse highlights
+                        </EmptyStateLink>
+                    </EmptyState>
+                )
+            }
         />
     );
 };
