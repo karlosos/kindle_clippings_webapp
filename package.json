@@ -2,11 +2,12 @@
     "name": "kindle_clippings_webapp",
     "version": "0.1.1",
     "private": true,
+    "engines": {
+        "node": ">=24.11.0"
+    },
     "dependencies": {
-        "@ant-design/icons": "^5.3.4",
         "@reduxjs/toolkit": "^2.2.1",
         "clipboard-copy": "^4.0.1",
-        "cross-env": "^7.0.3",
         "dayjs": "^1.11.10",
         "fuse.js": "^7.0.0",
         "lodash": "^4.17.21",
@@ -21,15 +22,14 @@
         "semantic-ui-css": "^2.5.0",
         "semantic-ui-react": "^2.1.5",
         "styled-components": "^6.1.8",
-        "uuid": "^9.0.1",
-        "web-vitals": "^3.5.2"
+        "uuid": "^9.0.1"
     },
     "scripts": {
         "start": "react-scripts start",
         "build": "react-scripts build",
         "test": "react-scripts test --env=jsdom --watchAll=false",
         "eject": "react-scripts eject",
-        "test:coverage": "cross-env CI=true npm test -- --env=jsdom --coverage",
+        "test:coverage": "npm test -- --coverage",
         "prepare": "husky install",
         "format-check": "npx prettier --check .",
         "format": "npx prettier --write .",
@@ -66,7 +66,6 @@
         "prettier": "^3.2.5"
     },
     "homepage": "./",
-    "main": "src/start.js",
     "lint-staged": {
         "**/*": [
             "prettier --write --ignore-unknown"
