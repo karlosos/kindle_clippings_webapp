@@ -1,23 +1,61 @@
 name: Build and Deploy
-on: [push]
+
+on:
+    push:
+    pull_request:
+
+permissions:
+    contents: read
 
 jobs:
     build:
         runs-on: ubuntu-latest
         steps:
-            - name: Checkout 🛎️
-              uses: actions/checkout@v2.3.1
+            - uses: actions/checkout@v7
 
-            - name: Install and Build 🔧
-              run: |
-                  npm install
-                  npm run build
+            - name: Set up Vite+ and install dependencies
+              uses: voidzero-dev/setup-vp@v1.23.2
+              with:
+                  node-version-file: .nvmrc
+                  cache: true
 
-            - name: Linting 🪄
-              run: |
-                  npm run lint
-                  npm run format-check
+            - name: Check formatting and lint
+              run: vp check
 
-            - name: Test ✅
-              run: |
-                  npm run test
+            - name: Test
+              run: vp test run --coverage
+
+            - name: Build
+              run: vp build
+
+            - name: Upload coverage to Codecov
+              uses: codecov/codecov-action@v7
+              with:
+                  token: ${{ secrets.CODECOV_TOKEN }}
+
+            - name: Keep the build for deployment
+              if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+              uses: actions/upload-artifact@v7
+              with:
+                  name: dist
+                  path: dist
+
+    deploy:
+        needs: build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/download-artifact@v8
+              with:
+                  name: dist
+                  path: dist
+
+            - name: Deploy to GitHub Pages
+              uses: JamesIves/github-pages-deploy-action@v4.9.0
+              with:
+                  branch: gh-pages
+                  folder: dist

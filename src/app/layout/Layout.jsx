@@ -1,8 +1,8 @@
 import React from 'react';
 import { ToastContainer } from 'react-toastify';
 
-import { Container } from './Layout.style';
 import Header from './header/Header';
+import { Container } from './Layout.style';
 import Sidebar from './sidebar/Sidebar';
 
 const Layout = ({ children }) => {
