@@ -1,6 +1,8 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
+import { getAppVersion } from './appVersion.ts';
+
 export default defineConfig({
     staged: {
         '*': 'vp check --fix',
@@ -57,6 +59,10 @@ export default defineConfig({
     // semantic-ui-css has a few invalid selectors. Browsers ignore them, so the
     // minifier should skip them too instead of failing the build.
     css: { lightningcss: { errorRecovery: true } },
+    define: {
+        __APP_VERSION__: JSON.stringify(getAppVersion()),
+        __BUILD_YEAR__: new Date().getFullYear(),
+    },
     server: { port: 3000 },
     test: {
         environment: 'jsdom',

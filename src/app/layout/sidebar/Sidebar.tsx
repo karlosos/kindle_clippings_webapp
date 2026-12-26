@@ -2,26 +2,29 @@ import {
     BookmarkIcon,
     FolderInputIcon,
     HighlighterIcon,
+    InfoIcon,
     LibraryBigIcon,
     SaveIcon,
     TrashIcon,
 } from 'lucide-react';
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, type MenuItemProps } from 'semantic-ui-react';
 
+import AboutDialog from '../../features/about/AboutDialog';
 import { selectBooksCount } from '../../features/clippings/clippingsSlice';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import BooksSection from './BooksSection';
 import { QuickLinksItem } from './QuickLinksItem';
 import './Sidebar.css';
-import { Counter, MenuStyled } from './Sidebar.style';
+import { AboutButton, Counter, MenuStyled } from './Sidebar.style';
 import { setActiveSidebarItem } from './sidebarSlice';
 
 const Sidebar = () => {
     const dispatch = useAppDispatch();
     const activeItem = useAppSelector((state) => state.sidebar.activeItem);
     const booksCount = useAppSelector(selectBooksCount);
+    const [isAboutOpen, setIsAboutOpen] = useState(false);
 
     const handleItemClick = (_event: unknown, { name }: MenuItemProps) => {
         if (name !== undefined) {
@@ -94,6 +97,14 @@ const Sidebar = () => {
                 handleItemClick={handleItemClick}
                 activeItem={activeItem}
             />
+            <Menu.Item>
+                <AboutButton type="button" onClick={() => setIsAboutOpen(true)}>
+                    <InfoIcon size={14} /> About
+                </AboutButton>
+                {isAboutOpen && (
+                    <AboutDialog onClose={() => setIsAboutOpen(false)} />
+                )}
+            </Menu.Item>
         </MenuStyled>
     );
 };

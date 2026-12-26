@@ -56,3 +56,27 @@ export const Counter = styled.div`
     font-size: 14px;
     padding: 2px 8px;
 `;
+
+export const AboutButton = styled.button`
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    /* lines the icon up with the links above */
+    margin: -6px -8px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: ${Colors.textLighter};
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+
+    &:hover {
+        color: ${Colors.text};
+    }
+
+    &:focus-visible {
+        outline: 2px solid #3e5e57;
+    }
+`;
