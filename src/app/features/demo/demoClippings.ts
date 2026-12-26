@@ -1,4 +1,6 @@
-const clippings = {
+import type { Quotes } from '../clippings/types';
+
+const clippings: Quotes = {
     'd2b4c17e-3b69-5e4b-bb85-cced781e356a': {
         raw: 'fooledbyrandomness:thehiddenroleofchanceinlifeandinthemarkets',
         book: 'Fooled by Randomness: The Hidden Role of Chance in Life and in the Markets ',

@@ -7,7 +7,16 @@ import {
     StatisticValue,
 } from './ImportedCount.style';
 
-const ImportedCount = ({ highlightsStatistics }) => {
+export interface HighlightsStatistics {
+    numHighlights: number;
+    numBooks: number;
+}
+
+interface ImportedCountProps {
+    highlightsStatistics: HighlightsStatistics;
+}
+
+const ImportedCount = ({ highlightsStatistics }: ImportedCountProps) => {
     return (
         <ImportedCountWrapper>
             <span>You have already imported</span>

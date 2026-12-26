@@ -20,9 +20,8 @@ test('Clear all data', async () => {
         reduxState: { clippings: clippingsSimple },
         route: '/',
     });
-    const leftClick = { button: 0 };
     // go to import page
-    await userEvent.click(screen.getByText(/import/i), leftClick);
+    await userEvent.click(screen.getByText(/import/i));
     // check if there are books on sidebar
     expect(screen.getAllByText(/Chłopi/i)).toHaveLength(1); // sidebar and books list
     expect(screen.getAllByText('Mitologia')).toHaveLength(1); // sidebar and books list
@@ -30,17 +29,14 @@ test('Clear all data', async () => {
         screen.getByText(/Upload MyClippings.txt file/i),
     ).toBeInTheDocument();
     // clear data
-    await userEvent.click(screen.getByText(/Delete everything/i), leftClick);
+    await userEvent.click(screen.getByText(/Delete everything/i));
     // books sidebar should be empty
     await waitFor(() => {
         expect(screen.queryByText(/Chłopi/i)).not.toBeInTheDocument();
         expect(screen.queryByText('Mitologia')).not.toBeInTheDocument();
     });
     // go back to dashboard page
-    await userEvent.click(
-        within(screen.getByRole('menu')).getByText(/books/i),
-        leftClick,
-    );
+    await userEvent.click(within(screen.getByRole('menu')).getByText(/books/i));
     expect(screen.queryByText(/Chłopi/i)).not.toBeInTheDocument();
     expect(screen.queryByText('Mitologia')).not.toBeInTheDocument();
 });
@@ -50,35 +46,34 @@ test('Add to favourites and remove from favourites', async () => {
         reduxState: { clippings: clippingsSimple },
         route: '/',
     });
-    const leftClick = { button: 0 };
     // go to highlights and check if there are 2 normal highlights and 2 favourite highlight
-    await userEvent.click(screen.getByText(/All Highlights/i), leftClick);
+    await userEvent.click(screen.getByText(/All Highlights/i));
     let likeButtons = screen.getAllByText(/Like/);
     expect(likeButtons).toHaveLength(2);
     let unlikeButtons = screen.getAllByText(/Unlike/i);
     expect(unlikeButtons).toHaveLength(2);
     // go to favourites and check if there is 2 favourite highlights
-    await userEvent.click(screen.getByText(/Favorites/i), leftClick);
+    await userEvent.click(screen.getByText(/Favorites/i));
     unlikeButtons = screen.getAllByText(/Unlike/i);
     expect(unlikeButtons).toHaveLength(2);
     // remove from favourites
-    await userEvent.click(unlikeButtons[0], leftClick);
+    await userEvent.click(unlikeButtons[0]);
     unlikeButtons = screen.getAllByText(/Unlike/i);
     expect(unlikeButtons).toHaveLength(1);
     // go to highlights and check if there are 4 normal highlights
-    await userEvent.click(screen.getByText(/All highlights/i), leftClick);
+    await userEvent.click(screen.getByText(/All highlights/i));
     likeButtons = screen.getAllByText(/Like/);
     expect(likeButtons).toHaveLength(3);
     unlikeButtons = screen.getAllByText(/Unlike/i);
     expect(unlikeButtons).toHaveLength(1);
     // // add two highlights to favourites
-    await userEvent.click(likeButtons[0], leftClick);
-    await userEvent.click(likeButtons[1], leftClick);
+    await userEvent.click(likeButtons[0]);
+    await userEvent.click(likeButtons[1]);
     likeButtons = screen.getAllByText(/Like/);
     expect(likeButtons).toHaveLength(1);
     unlikeButtons = screen.getAllByText(/Unlike/i);
     expect(unlikeButtons).toHaveLength(3);
-    await userEvent.click(screen.getByText(/Favorites/i), leftClick);
+    await userEvent.click(screen.getByText(/Favorites/i));
     unlikeButtons = screen.getAllByText(/Unlike/i);
     expect(unlikeButtons).toHaveLength(3);
 });
@@ -88,28 +83,27 @@ test('Add and remove highlights', async () => {
         reduxState: { clippings: clippingsSimple },
         route: '/',
     });
-    const leftClick = { button: 0 };
     // go to highlights and check if there are 4 highlights
-    await userEvent.click(screen.getByText('All Highlights'), leftClick);
+    await userEvent.click(screen.getByText('All Highlights'));
     let deleteButtons = screen.getAllByText('Delete');
     expect(deleteButtons).toHaveLength(4);
     // go to deleted highlights and check if there is 1 deleted
-    await userEvent.click(screen.getByText('Deleted'), leftClick);
+    await userEvent.click(screen.getByText('Deleted'));
     let restoreButtons = screen.getAllByText('Restore');
     expect(restoreButtons).toHaveLength(1);
     // restore one highlight
-    await userEvent.click(restoreButtons[0], leftClick);
+    await userEvent.click(restoreButtons[0]);
     expect(screen.queryByText('Restore')).not.toBeInTheDocument();
     // go to highlights and check if there are 6 highlights
-    await userEvent.click(screen.getByText('All Highlights'), leftClick);
+    await userEvent.click(screen.getByText('All Highlights'));
     deleteButtons = screen.getAllByText('Delete');
     expect(deleteButtons).toHaveLength(5);
     // delete highlights
-    await userEvent.click(deleteButtons[2], leftClick);
+    await userEvent.click(deleteButtons[2]);
     deleteButtons = screen.getAllByText('Delete');
     expect(deleteButtons).toHaveLength(4);
     // go to deleted highlights and check if there are 3 deleted
-    await userEvent.click(screen.getByText('Deleted'), leftClick);
+    await userEvent.click(screen.getByText('Deleted'));
     restoreButtons = screen.getAllByText('Restore');
     expect(restoreButtons).toHaveLength(1);
 });

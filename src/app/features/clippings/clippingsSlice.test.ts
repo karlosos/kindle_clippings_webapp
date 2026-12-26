@@ -1,4 +1,5 @@
 import { booksListFromQuotes } from './clippingsSlice';
+import type { Book } from './types';
 
 const quotes = {
     '5e1e56d5-8d2a-56a0-a3a9-8a2cf1cbbc0b': {
@@ -63,6 +64,6 @@ test('books list from quotes', () => {
 
 test('books list from empty quotes', () => {
     const booksList = booksListFromQuotes(undefined);
-    const expectedBooksList = [];
+    const expectedBooksList: Book[] = [];
     expect(booksList).toEqual(expectedBooksList);
 });

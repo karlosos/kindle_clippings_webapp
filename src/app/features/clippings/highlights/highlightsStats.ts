@@ -1,4 +1,8 @@
-export const highlightsStats = (highlights) => {
+import type { Highlight } from '../types';
+
+export const highlightsStats = (
+    highlights: Pick<Highlight, 'quote' | 'time'>[] | undefined,
+) => {
     if (highlights === undefined || highlights.length === 0) {
         return undefined;
     }
@@ -17,7 +21,7 @@ export const highlightsStats = (highlights) => {
     };
 };
 
-function calculateReadingTime(text) {
+function calculateReadingTime(text: string) {
     const wordsPerMinute = 200;
     const wordCount = text.split(/\s+/).length;
     const readingTimeInMinutes = wordCount / wordsPerMinute;
@@ -26,7 +30,7 @@ function calculateReadingTime(text) {
     return readingTimeInMinutesRounded;
 }
 
-function formatReadingTime(readingTimeInMinutes) {
+function formatReadingTime(readingTimeInMinutes: number) {
     const hours = Math.floor(readingTimeInMinutes / 60);
     const minutes = readingTimeInMinutes % 60;
 
@@ -45,7 +49,7 @@ function formatReadingTime(readingTimeInMinutes) {
     return minutesText;
 }
 
-function formatDate(date) {
+function formatDate(date: Date) {
     const weekdays = [
         'Sunday',
         'Monday',

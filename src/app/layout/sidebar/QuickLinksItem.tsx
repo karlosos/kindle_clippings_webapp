@@ -1,14 +1,21 @@
-import React from 'react';
-import { Menu } from 'semantic-ui-react';
+import React, { type ReactNode } from 'react';
+import { Menu, type MenuItemProps } from 'semantic-ui-react';
 
 import { BookLinkItemStyled, QuickLinksItemStyled } from './Sidebar.style';
+
+interface MenuLinkProps {
+    name: string | number;
+    handleItemClick: MenuItemProps['onClick'];
+    activeItem: string;
+    children: ReactNode;
+}
 
 export const QuickLinksItem = ({
     name,
     handleItemClick,
     activeItem,
     children,
-}) => {
+}: MenuLinkProps) => {
     return (
         <Menu.Item
             name={name.toString()}
@@ -26,7 +33,7 @@ export const BookLinkItem = ({
     handleItemClick,
     activeItem,
     children,
-}) => {
+}: MenuLinkProps) => {
     return (
         <Menu.Item
             name={name.toString()}

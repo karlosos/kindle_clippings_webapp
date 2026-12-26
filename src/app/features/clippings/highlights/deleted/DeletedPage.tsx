@@ -1,10 +1,10 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 
+import { useAppSelector } from '../../../../hooks';
 import HighlightsList from '../HighlightsList';
 
 const DeletedPage = () => {
-    const highlightsEntries = useSelector((state) => state.clippings.quotes);
+    const highlightsEntries = useAppSelector((state) => state.clippings.quotes);
 
     // TODO: memoize selector
     const filteredHighglightsEntries = Object.entries(highlightsEntries).filter(

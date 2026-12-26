@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 
+import { useAppSelector } from '../../../../hooks';
 import HighlightsList from '../HighlightsList';
 
 const HighlightsPage = () => {
     const { bookTitle } = useParams();
     // TODO: memoize selector
-    const highlightsEntries = useSelector((state) => state.clippings.quotes);
+    const highlightsEntries = useAppSelector((state) => state.clippings.quotes);
     const highlights = useMemo(() => {
         const filteredHighlightsEntries = Object.entries(
             highlightsEntries,

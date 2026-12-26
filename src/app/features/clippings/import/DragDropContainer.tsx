@@ -1,7 +1,17 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
+import type { DropzoneState } from 'react-dropzone';
 
 import { DropZone } from './ImportPage.style';
+
+type DragDropContainerProps = Pick<
+    DropzoneState,
+    | 'getRootProps'
+    | 'getInputProps'
+    | 'isDragActive'
+    | 'isDragAccept'
+    | 'isDragReject'
+>;
 
 const DragDropContainer = ({
     getRootProps,
@@ -9,20 +19,13 @@ const DragDropContainer = ({
     isDragActive,
     isDragAccept,
     isDragReject,
-}) => {
-    const {
-        isDragAccept: $isDragAccept,
-        isDragReject: $isDragReject,
-        isDragActive: $isDragActive,
-        ...props
-    } = getRootProps({ isDragActive, isDragAccept, isDragReject });
-
+}: DragDropContainerProps) => {
     return (
         <DropZone
-            $isDragActive={$isDragActive}
-            $isDragAccept={$isDragAccept}
-            $isDragReject={$isDragReject}
-            {...props}
+            $isDragActive={isDragActive}
+            $isDragAccept={isDragAccept}
+            $isDragReject={isDragReject}
+            {...getRootProps()}
         >
             <input {...getInputProps()} />
             <p>Upload MyClippings.txt file</p>

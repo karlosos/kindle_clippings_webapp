@@ -60,7 +60,7 @@ The project uses [Vite+](https://viteplus.dev/) for development, building, testi
 
 | Command                 | What it does                              |
 | ----------------------- | ----------------------------------------- |
-| `npm run check`         | Check formatting and lint                 |
+| `npm run check`         | Check formatting, lint and types          |
 | `npx vp check --fix`    | Fix formatting and lint problems          |
 | `npm test`              | Run all tests                             |
 | `npm run test:coverage` | Run all tests with a code coverage report |

@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 export const sidebarSlice = createSlice({
     name: 'sidebar',
@@ -6,7 +6,7 @@ export const sidebarSlice = createSlice({
         activeItem: 'dashboard',
     },
     reducers: {
-        setActiveSidebarItem: (state, action) => {
+        setActiveSidebarItem: (state, action: PayloadAction<string>) => {
             state.activeItem = action.payload;
         },
     },

@@ -2,11 +2,12 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { ChevronsRightIcon } from 'lucide-react';
 import React from 'react';
-import { useDispatch, useStore } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Button, Statistic } from 'semantic-ui-react';
 
+import { useAppDispatch, useAppStore } from '../../../hooks';
 import { setActiveSidebarItem } from '../../../layout/sidebar/sidebarSlice';
+import type { Book } from '../types';
 import bookExport from './bookExport';
 import {
     Author,
@@ -25,9 +26,14 @@ import {
 
 dayjs.extend(relativeTime);
 
-const BookItem = ({ book, page }) => {
-    const store = useStore();
-    const dispatch = useDispatch();
+interface BookItemProps {
+    book: Book;
+    page: number;
+}
+
+const BookItem = ({ book, page }: BookItemProps) => {
+    const store = useAppStore();
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
     const handleExportClick = () => {
@@ -43,7 +49,7 @@ const BookItem = ({ book, page }) => {
 
     const handleNavigateBook = () => {
         dispatch(setActiveSidebarItem(book.id.toString()));
-        navigate(`/highlights/${book.title}?booksListPage=${page}`);
+        void navigate(`/highlights/${book.title}?booksListPage=${page}`);
     };
 
     return (

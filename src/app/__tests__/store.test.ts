@@ -13,5 +13,5 @@ test('Store starts from saved state and saves changes', async () => {
 
     expect(store.getState().clippings).toEqual(clippingsSimple);
     store.dispatch(toggleFavourite(id));
-    expect(loadState().clippings.quotes[id].favourite).toBe(true);
+    expect(loadState()?.clippings.quotes[id].favourite).toBe(true);
 });

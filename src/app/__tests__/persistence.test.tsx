@@ -7,14 +7,16 @@ import { loadState, saveState } from '../localStorage';
 import { clippingsSimple } from '../tests_utils/fixtures/clippings-simple';
 import renderWithProviders from '../tests_utils/storeTestProvider';
 
-const readBlob = (blob) =>
-    new Promise((resolve, reject) => {
+const readBlob = (blob: Blob) =>
+    new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
+        reader.onload = () => resolve(reader.result as string);
         reader.onerror = reject;
         reader.readAsText(blob);
     });
 
+// Only put back after each test, never called on its own
+// eslint-disable-next-line typescript/unbound-method
 const originalCreateObjectURL = URL.createObjectURL;
 
 afterEach(() => {
@@ -26,7 +28,7 @@ test('State is kept under the "state" key with an unchanged shape', () => {
     saveState({ clippings: clippingsSimple });
 
     expect(Object.keys(localStorage)).toEqual(['state']);
-    expect(JSON.parse(localStorage.getItem('state'))).toEqual({
+    expect(JSON.parse(localStorage.getItem('state') ?? '')).toEqual({
         clippings: clippingsSimple,
     });
     expect(loadState()).toEqual({ clippings: clippingsSimple });
@@ -39,8 +41,8 @@ test('Missing or corrupted state is ignored', () => {
 });
 
 test('Backup can be downloaded and restored', async () => {
-    let backup;
-    URL.createObjectURL = (blob) => {
+    let backup = new Blob();
+    URL.createObjectURL = (blob: Blob) => {
         backup = blob;
         return '#backup';
     };
@@ -57,7 +59,7 @@ test('Backup can be downloaded and restored', async () => {
     expect(screen.queryByText('Mitologia')).not.toBeInTheDocument();
 
     await userEvent.upload(
-        container.querySelector('#my_file'),
+        container.querySelector<HTMLInputElement>('#my_file')!,
         new File([content], 'backup.txt', { type: 'text/plain' }),
     );
     await waitFor(() => {

@@ -1,21 +1,21 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Button } from 'semantic-ui-react';
 
+import { useAppDispatch } from '../../hooks';
 import { setActiveSidebarItem } from '../../layout/sidebar/sidebarSlice';
 import { clear, loadBackup } from '../clippings/clippingsSlice';
 import { HeaderStyled, Wrapper } from './Demo.style';
 import { clippings } from './demoClippings';
 
 const ImportPage = () => {
-    const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
     const onDemoLoad = () => {
         dispatch(loadBackup(clippings));
         dispatch(setActiveSidebarItem('dashboard'));
-        navigate('/');
+        void navigate('/');
     };
 
     const onClearButtonClick = () => {

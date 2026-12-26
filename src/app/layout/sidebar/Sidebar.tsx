@@ -7,11 +7,11 @@ import {
     TrashIcon,
 } from 'lucide-react';
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { Menu } from 'semantic-ui-react';
+import { Menu, type MenuItemProps } from 'semantic-ui-react';
 
 import { selectBooksCount } from '../../features/clippings/clippingsSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import BooksSection from './BooksSection';
 import { QuickLinksItem } from './QuickLinksItem';
 import './Sidebar.css';
@@ -19,12 +19,15 @@ import { Counter, MenuStyled } from './Sidebar.style';
 import { setActiveSidebarItem } from './sidebarSlice';
 
 const Sidebar = () => {
-    const dispatch = useDispatch();
-    const activeItem = useSelector((state) => state.sidebar.activeItem);
-    const booksCount = useSelector(selectBooksCount);
+    const dispatch = useAppDispatch();
+    const activeItem = useAppSelector((state) => state.sidebar.activeItem);
+    const booksCount = useAppSelector(selectBooksCount);
 
-    const handleItemClick = (e, { name }) =>
-        dispatch(setActiveSidebarItem(name));
+    const handleItemClick = (_event: unknown, { name }: MenuItemProps) => {
+        if (name !== undefined) {
+            dispatch(setActiveSidebarItem(name));
+        }
+    };
 
     return (
         <MenuStyled vertical role="menu">

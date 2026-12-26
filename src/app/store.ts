@@ -1,16 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import clippingsReducer from './features/clippings/clippingsSlice';
-import sidebarReducer from './layout/sidebar/sidebarSlice';
 import { loadState, saveState } from './localStorage';
+import rootReducer from './rootReducer';
 
 const preloadedState = loadState();
 
 const store = configureStore({
-    reducer: {
-        clippings: clippingsReducer,
-        sidebar: sidebarReducer,
-    },
+    reducer: rootReducer,
     preloadedState,
 });
 
@@ -20,5 +16,8 @@ store.subscribe(() => {
         clippings: store.getState().clippings,
     });
 });
+
+export type AppStore = typeof store;
+export type AppDispatch = AppStore['dispatch'];
 
 export default store;

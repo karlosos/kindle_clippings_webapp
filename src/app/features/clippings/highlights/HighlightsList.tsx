@@ -1,8 +1,9 @@
 import { CalendarClock, ChevronLeft, Highlighter, Timer } from 'lucide-react';
 import React, { useMemo, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Pagination } from 'semantic-ui-react';
+import { Pagination, type PaginationProps } from 'semantic-ui-react';
 
+import type { Highlight } from '../types';
 import HighlightItem from './HighlightItem';
 import {
     AdditionalButtons,
@@ -17,12 +18,22 @@ import {
 } from './HighlightsList.style';
 import { highlightsStats } from './highlightsStats';
 
-const HighlightsList = ({ title, highlights, bookInfoVisible }) => {
+interface HighlightsListProps {
+    title: string;
+    highlights: Highlight[];
+    bookInfoVisible: boolean;
+}
+
+const HighlightsList = ({
+    title,
+    highlights,
+    bookInfoVisible,
+}: HighlightsListProps) => {
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
-    const page = searchParams.get('page') ?? 1;
+    const page = Number(searchParams.get('page') ?? 1);
     const booksListPage = searchParams.get('booksListPage');
-    const wrapperRef = useRef();
+    const wrapperRef = useRef<HTMLDivElement>(null);
     const stats = useMemo(() => highlightsStats(highlights), [highlights]);
 
     const itemsPerPage = 20;
@@ -34,17 +45,18 @@ const HighlightsList = ({ title, highlights, bookInfoVisible }) => {
         page * itemsPerPage,
     );
 
-    // eslint-disable-next-line no-shadow
-    const handlePaginationChange = (e, { activePage }) => {
+    const handlePaginationChange = (
+        _event: unknown,
+        { activePage }: PaginationProps,
+    ) => {
         // Set search params
-        const params = {};
-        params.page = activePage;
+        const params: Record<string, string> = { page: String(activePage) };
         if (booksListPage) {
             params.booksListPage = booksListPage;
         }
         setSearchParams(params);
 
-        wrapperRef.current.scrollTo(0, 0);
+        wrapperRef.current?.scrollTo(0, 0);
     };
 
     return (

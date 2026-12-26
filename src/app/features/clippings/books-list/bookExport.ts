@@ -1,4 +1,8 @@
-const bookExport = (quotes) => {
+import type { Quote } from '../types';
+
+type QuoteEntry = [id: string, quote: Quote];
+
+const bookExport = (quotes: QuoteEntry[]) => {
     const element = document.createElement('a');
     const file = new Blob([QuotesString(quotes)], { type: 'text/plain' });
     element.href = URL.createObjectURL(file);
@@ -7,11 +11,10 @@ const bookExport = (quotes) => {
     element.click();
 };
 
-function QuotesString(quotes) {
+function QuotesString(quotes: QuoteEntry[]) {
     let s = '';
-    // eslint-disable-next-line
-    for (const i in quotes) {
-        s += `${quotes[i][1].quote}\n \n`;
+    for (const [, { quote }] of quotes) {
+        s += `${quote}\n \n`;
         s += '***\n \n';
     }
 

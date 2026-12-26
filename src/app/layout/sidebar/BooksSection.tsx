@@ -2,10 +2,11 @@ import Fuse from 'fuse.js';
 import { throttle } from 'lodash';
 import { BookIcon } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { Input, Menu } from 'semantic-ui-react';
+import { Input, Menu, type MenuItemProps } from 'semantic-ui-react';
 
+import type { Book } from '../../features/clippings/types';
+import { useAppSelector } from '../../hooks';
 import { BookLinkItem } from './QuickLinksItem';
 import {
     BooksList,
@@ -13,11 +14,20 @@ import {
     BooksSectionWrapper,
 } from './Sidebar.style';
 
-const initialData = (books) =>
+interface SearchItem {
+    item: Book;
+}
+
+const initialData = (books: Book[]): SearchItem[] =>
     books.slice(0, 5).map((book) => ({ item: book }));
 
-const BooksSection = ({ handleItemClick, activeItem }) => {
-    const books = useSelector((state) => state.clippings.books);
+interface BooksSectionProps {
+    handleItemClick: MenuItemProps['onClick'];
+    activeItem: string;
+}
+
+const BooksSection = ({ handleItemClick, activeItem }: BooksSectionProps) => {
+    const books = useAppSelector((state) => state.clippings.books);
 
     const fuse = useRef(
         new Fuse(books, {
@@ -37,7 +47,7 @@ const BooksSection = ({ handleItemClick, activeItem }) => {
     }, [books]);
 
     // eslint-disable-next-line no-shadow
-    const searchBooks = (query, books) => {
+    const searchBooks = (query: string, books: Book[]) => {
         // Books were old because we used Memo!
         // To have the most recent books props we need to pass them as an argument
         // or probably store them in ref

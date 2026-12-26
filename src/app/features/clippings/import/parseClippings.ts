@@ -1,8 +1,10 @@
 import { v5 as uuidv5 } from 'uuid';
 
+import type { Quotes } from '../types';
+
 const UUID_QUOTES_NAMESPACE = '870af37e-87ab-42e0-91df-709115d62d5f';
 
-const parseText = (content) => {
+const parseText = (content: string): Quotes | undefined => {
     const quotesRaw = content.split('==========');
     // Do Not Parse if the array is empty
     if (quotesRaw.length < 2) return;
@@ -78,29 +80,36 @@ const parseText = (content) => {
                 };
             }
         })
-        .filter((q) => q)
-        .reduce((res, { id, raw, book, author, quote, location, time }) => {
-            // eslint-disable-next-line no-param-reassign
-            res[id] = {
-                raw,
-                book,
-                author,
-                quote,
-                location,
-                time,
-                favourite: false,
-                deleted: false,
-            };
-            return res;
-        }, {});
+        .filter((q) => q !== undefined)
+        .reduce<Quotes>(
+            (res, { id, raw, book, author, quote, location, time }) => {
+                // eslint-disable-next-line no-param-reassign
+                res[id] = {
+                    raw,
+                    book,
+                    author,
+                    quote,
+                    location,
+                    time,
+                    favourite: false,
+                    deleted: false,
+                };
+                return res;
+            },
+            {},
+        );
     // eslint-disable-next-line consistent-return
     return quotes;
 };
 
-const parseFile = (file, setQuotes) => {
+const parseFile = (
+    file: File,
+    setQuotes: (quotes: Quotes | undefined) => void,
+) => {
     const fileReader = new FileReader();
     fileReader.onload = () => {
-        const content = fileReader.result;
+        // readAsText always gives a string
+        const content = fileReader.result as string;
         const quotes = parseText(content);
         setQuotes(quotes);
     };

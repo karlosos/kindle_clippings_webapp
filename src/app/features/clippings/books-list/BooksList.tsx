@@ -1,18 +1,18 @@
 import React, { useRef } from 'react';
-import { useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
-import { Pagination } from 'semantic-ui-react';
+import { Pagination, type PaginationProps } from 'semantic-ui-react';
 
+import { useAppSelector } from '../../../hooks';
 import BookItem from './BookItem';
 import { BooksContainer, PaginationWrapper, Wrapper } from './BooksList.style';
 
 const BooksList = () => {
-    const wrapperRef = useRef();
+    const wrapperRef = useRef<HTMLDivElement>(null);
 
-    const books = useSelector((state) => state.clippings.books);
+    const books = useAppSelector((state) => state.clippings.books);
 
     const [searchParams, setSearchParams] = useSearchParams();
-    const page = searchParams.get('page') ?? 1;
+    const page = Number(searchParams.get('page') ?? 1);
 
     const itemsPerPage = 20;
     const numPages = Math.ceil(books.length / itemsPerPage);
@@ -21,12 +21,14 @@ const BooksList = () => {
         page * itemsPerPage,
     );
 
-    // eslint-disable-next-line no-shadow
-    const handlePaginationChange = (e, { activePage }) => {
+    const handlePaginationChange = (
+        _event: unknown,
+        { activePage }: PaginationProps,
+    ) => {
         setSearchParams({
-            page: activePage,
+            page: String(activePage),
         });
-        wrapperRef.current.scrollTo(0, 0);
+        wrapperRef.current?.scrollTo(0, 0);
     };
 
     return (

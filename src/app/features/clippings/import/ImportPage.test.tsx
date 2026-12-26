@@ -17,7 +17,9 @@ test('Books are imported from an uploaded clippings file', async () => {
     await userEvent.click(screen.getByText(/import/i));
 
     await userEvent.upload(
-        container.querySelector('article input[type="file"]'),
+        container.querySelector<HTMLInputElement>(
+            'article input[type="file"]',
+        )!,
         new File([clippingsTxt], 'MyClippings.txt', { type: 'text/plain' }),
     );
 

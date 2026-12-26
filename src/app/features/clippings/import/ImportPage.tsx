@@ -1,17 +1,18 @@
 import dayjs from 'dayjs';
 import React, { useEffect, useRef } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { useDispatch, useSelector } from 'react-redux';
 import { Button } from 'semantic-ui-react';
 
-import { loadState } from '../../../localStorage';
+import { useAppDispatch, useAppSelector } from '../../../hooks';
+import { loadState, type SavedState } from '../../../localStorage';
 import { clear, concat, loadBackup } from '../clippingsSlice';
+import type { Quotes } from '../types';
 import DragDropContainer from './DragDropContainer';
-import ImportedCount from './ImportedCount';
+import ImportedCount, { type HighlightsStatistics } from './ImportedCount';
 import { HeaderStyled, Wrapper } from './ImportPage.style';
 import { parseFile } from './parseClippings';
 
-const quoteStatistics = (quotes) => {
+const quoteStatistics = (quotes: Quotes): HighlightsStatistics => {
     const quotesEntries = Object.entries(quotes);
     const books = [...new Set(quotesEntries.map((quote) => quote[1].book))];
 
@@ -31,14 +32,14 @@ const ImportPage = () => {
         isDragReject,
     } = useDropzone({ maxFiles: 1 });
 
-    const quotes = useSelector((state) => state.clippings.quotes);
-    const dispatch = useDispatch();
+    const quotes = useAppSelector((state) => state.clippings.quotes);
+    const dispatch = useAppDispatch();
     // eslint-disable-next-line no-shadow
-    const setQuotes = (quotes) => {
+    const setQuotes = (quotes: Quotes | undefined) => {
         dispatch(concat(quotes));
     };
 
-    const backupImportInput = useRef();
+    const backupImportInput = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         if (acceptedFiles.length > 0) {
@@ -67,19 +68,24 @@ const ImportPage = () => {
     };
 
     const onBackupImportClick = () => {
-        backupImportInput.current.click();
+        backupImportInput.current?.click();
     };
 
     const onBackupFileChange = () => {
-        const file = backupImportInput.current.files[0];
+        const input = backupImportInput.current;
+        const file = input?.files?.[0];
+        if (!file) {
+            return;
+        }
 
         const reader = new FileReader();
-        reader.onload = (event) => {
-            const obj = JSON.parse(event.target.result);
+        reader.onload = () => {
+            // readAsText always gives a string
+            const obj = JSON.parse(reader.result as string) as SavedState;
             // eslint-disable-next-line
             const quotes = obj.clippings.quotes;
             dispatch(loadBackup(quotes));
-            backupImportInput.current.value = '';
+            input.value = '';
         };
         reader.readAsText(file);
     };

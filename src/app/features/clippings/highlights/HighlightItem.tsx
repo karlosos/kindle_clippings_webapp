@@ -11,11 +11,12 @@ import {
     Trash2Icon,
 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import { toast, type ToastContentProps } from 'react-toastify';
 
+import { useAppDispatch } from '../../../hooks';
 import { toggleDeleted, toggleFavourite } from '../clippingsSlice';
+import type { Highlight } from '../types';
 import {
     ActionIcon,
     Author,
@@ -32,10 +33,16 @@ import {
     UndoLink,
 } from './HighlightItem.style';
 
-const Undo = ({ action, onUndo, closeToast }) => {
+interface UndoProps extends Partial<Pick<ToastContentProps, 'closeToast'>> {
+    action: string;
+    onUndo: () => void;
+}
+
+// closeToast is passed in by react-toastify
+const Undo = ({ action, onUndo, closeToast }: UndoProps) => {
     const handleClick = () => {
         onUndo();
-        closeToast();
+        closeToast?.();
     };
 
     return (
@@ -48,13 +55,19 @@ const Undo = ({ action, onUndo, closeToast }) => {
     );
 };
 
-const HighlightItem = (
-    { highlightInfo, isBookInfoVisible } = { isBookInfoVisible: false },
-) => {
+interface HighlightItemProps {
+    highlightInfo: Highlight;
+    isBookInfoVisible?: boolean;
+}
+
+const HighlightItem = ({
+    highlightInfo,
+    isBookInfoVisible = false,
+}: HighlightItemProps) => {
     const [copied, setCopied] = useState(false);
-    const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
     const onCopyClick = () => {
-        copy(highlightInfo.quote);
+        void copy(highlightInfo.quote);
         setCopied(true);
     };
 

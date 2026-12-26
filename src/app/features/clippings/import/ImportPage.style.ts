@@ -17,7 +17,13 @@ export const HeaderStyled = styled(Header)`
     font-size: 22px;
 `;
 
-const getColorDropZoneBorderColor = (props) => {
+interface DropZoneProps {
+    $isDragActive: boolean;
+    $isDragAccept: boolean;
+    $isDragReject: boolean;
+}
+
+const getColorDropZoneBorderColor = (props: DropZoneProps) => {
     if (props.$isDragAccept) {
         return '#00e676';
     }
@@ -30,7 +36,7 @@ const getColorDropZoneBorderColor = (props) => {
     return '#eeeeee';
 };
 
-export const DropZone = styled.div`
+export const DropZone = styled.div<DropZoneProps>`
     flex: 1;
     display: flex;
     flex-direction: column;

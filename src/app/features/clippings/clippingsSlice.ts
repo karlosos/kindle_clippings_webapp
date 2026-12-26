@@ -1,13 +1,24 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+import type { Book, Quotes } from './types';
+
+export interface ClippingsState {
+    quotes: Quotes;
+    books: Book[];
+}
+
+const initialState: ClippingsState = {
+    quotes: {},
+    books: [],
+};
+
+type BookSummary = Omit<Book, 'id' | 'title'> & { book: string };
 
 export const clippingsSlice = createSlice({
     name: 'clippings',
-    initialState: {
-        quotes: {},
-        books: [],
-    },
+    initialState,
     reducers: {
-        concat: (state, action) => {
+        concat: (state, action: PayloadAction<Quotes | undefined>) => {
             // Redux Toolkit allows us to write "mutating" logic in reducers. It
             // doesn't actually mutate the state because it uses the Immer library,
             // which detects changes to a "draft state" and produces a brand new
@@ -21,22 +32,22 @@ export const clippingsSlice = createSlice({
             state.quotes = {};
             state.books = [];
         },
-        toggleFavourite: (state, action) => {
+        toggleFavourite: (state, action: PayloadAction<string>) => {
             const id = action.payload;
             state.quotes[id].favourite = !state.quotes[id].favourite;
         },
-        toggleDeleted: (state, action) => {
+        toggleDeleted: (state, action: PayloadAction<string>) => {
             const id = action.payload;
             state.quotes[id].deleted = !state.quotes[id].deleted;
         },
-        loadBackup: (state, action) => {
+        loadBackup: (state, action: PayloadAction<Quotes>) => {
             state.quotes = action.payload;
             state.books = booksListFromQuotes(state.quotes);
         },
     },
 });
 
-function booksListFromQuotes(quotes) {
+function booksListFromQuotes(quotes: Quotes | undefined): Book[] {
     if (!quotes) {
         return [];
     }
@@ -54,18 +65,21 @@ function booksListFromQuotes(quotes) {
             deleted: q[1].deleted,
         }));
 
-    const booksDict = quotesList.reduce((res, { book, author, time }) => {
-        // eslint-disable-next-line no-unsafe-optional-chaining
-        const count = res[book]?.numHighlights + 1 || 1;
-        // eslint-disable-next-line no-param-reassign
-        res[book] = {
-            book,
-            author,
-            lastHighlights: res[book]?.lastHighlights || time,
-            numHighlights: count,
-        };
-        return res;
-    }, {});
+    const booksDict = quotesList.reduce<Record<string, BookSummary>>(
+        (res, { book, author, time }) => {
+            // eslint-disable-next-line no-unsafe-optional-chaining
+            const count = res[book]?.numHighlights + 1 || 1;
+            // eslint-disable-next-line no-param-reassign
+            res[book] = {
+                book,
+                author,
+                lastHighlights: res[book]?.lastHighlights || time,
+                numHighlights: count,
+            };
+            return res;
+        },
+        {},
+    );
 
     const booksList = Object.entries(booksDict).map((book, index) => ({
         id: index,
@@ -85,4 +99,5 @@ export { booksListFromQuotes };
 export default clippingsSlice.reducer;
 
 // Selectors
-export const selectBooksCount = (state) => state.clippings.books.length;
+export const selectBooksCount = (state: { clippings: ClippingsState }) =>
+    state.clippings.books.length;
