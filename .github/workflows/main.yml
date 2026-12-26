@@ -19,7 +19,7 @@ jobs:
                   node-version-file: .nvmrc
                   cache: true
 
-            - name: Check formatting and lint
+            - name: Check formatting, lint and types
               run: vp check
 
             - name: Test

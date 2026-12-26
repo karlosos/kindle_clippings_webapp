@@ -19,10 +19,12 @@ export default defineConfig({
         jsPlugins: [
             { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
         ],
+        options: { typeAware: true, typeCheck: true },
         categories: { correctness: 'error' },
         env: { browser: true, es2024: true, 'vitest/globals': true },
         ignorePatterns: ['dist/**', 'build/**', 'coverage/**'],
         rules: {
+            'typescript/no-explicit-any': 'error',
             'react/rules-of-hooks': 'error',
             // Known findings in older code. Fix them, then raise to 'error'.
             'react/exhaustive-deps': 'warn',
@@ -60,9 +62,9 @@ export default defineConfig({
     test: {
         environment: 'jsdom',
         globals: true,
-        setupFiles: './src/setupTests.js',
+        setupFiles: './src/setupTests.ts',
         coverage: {
-            include: ['src/**/*.{js,jsx}'],
+            include: ['src/**/*.{ts,tsx}'],
             reporter: ['text', 'html', 'lcov'],
         },
     },
