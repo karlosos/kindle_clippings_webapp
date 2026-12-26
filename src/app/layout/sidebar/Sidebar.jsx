@@ -6,7 +6,6 @@ import {
     SaveIcon,
     TrashIcon,
 } from 'lucide-react';
-// TODO: remove @ant-design/cons
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';

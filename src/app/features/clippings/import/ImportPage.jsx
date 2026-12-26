@@ -7,8 +7,8 @@ import { Button } from 'semantic-ui-react';
 import { loadState } from '../../../localStorage';
 import { clear, concat, loadBackup } from '../clippingsSlice';
 import DragDropContainer from './DragDropContainer';
-import { HeaderStyled, Wrapper } from './ImportPage.style';
 import ImportedCount from './ImportedCount';
+import { HeaderStyled, Wrapper } from './ImportPage.style';
 import { parseFile } from './parseClippings';
 
 const quoteStatistics = (quotes) => {

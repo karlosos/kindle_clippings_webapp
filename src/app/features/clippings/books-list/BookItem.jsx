@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Statistic } from 'semantic-ui-react';
 
 import { setActiveSidebarItem } from '../../../layout/sidebar/sidebarSlice';
+import bookExport from './bookExport';
 import {
     Author,
     BookIcon,
@@ -21,7 +22,6 @@ import {
     StatisticValue,
     Title,
 } from './BookItem.style';
-import bookExport from './bookExport';
 
 dayjs.extend(relativeTime);
 
