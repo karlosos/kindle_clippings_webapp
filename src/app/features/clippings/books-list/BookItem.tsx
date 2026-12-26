@@ -7,6 +7,7 @@ import { Button, Statistic } from 'semantic-ui-react';
 
 import { useAppDispatch, useAppStore } from '../../../hooks';
 import { setActiveSidebarItem } from '../../../layout/sidebar/sidebarSlice';
+import bookPath from '../bookPath';
 import type { Book } from '../types';
 import bookExport from './bookExport';
 import {
@@ -49,7 +50,7 @@ const BookItem = ({ book, page }: BookItemProps) => {
 
     const handleNavigateBook = () => {
         dispatch(setActiveSidebarItem(book.id.toString()));
-        void navigate(`/highlights/${book.title}?booksListPage=${page}`);
+        void navigate(`${bookPath(book.title)}?booksListPage=${page}`);
     };
 
     return (

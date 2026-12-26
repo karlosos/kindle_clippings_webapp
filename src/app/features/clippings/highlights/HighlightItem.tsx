@@ -15,6 +15,7 @@ import { Link } from 'react-router-dom';
 import { toast, type ToastContentProps } from 'react-toastify';
 
 import { useAppDispatch } from '../../../hooks';
+import bookPath from '../bookPath';
 import { toggleDeleted, toggleFavourite } from '../clippingsSlice';
 import type { Highlight } from '../types';
 import {
@@ -99,7 +100,7 @@ const HighlightItem = ({
         <Item>
             {isBookInfoVisible && (
                 <BookInfo>
-                    <Link to={`/highlights/${highlightInfo.book}`}>
+                    <Link to={bookPath(highlightInfo.book)}>
                         <BookTitle>{highlightInfo.book}</BookTitle>
                     </Link>
                     <Author>{highlightInfo.author}</Author>

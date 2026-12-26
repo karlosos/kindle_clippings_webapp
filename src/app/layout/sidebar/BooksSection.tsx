@@ -5,6 +5,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Input, Menu, type MenuItemProps } from 'semantic-ui-react';
 
+import bookPath from '../../features/clippings/bookPath';
 import type { Book } from '../../features/clippings/types';
 import { useAppSelector } from '../../hooks';
 import { BookLinkItem } from './QuickLinksItem';
@@ -57,10 +58,7 @@ const BooksSection = ({ handleItemClick, activeItem }: BooksSectionProps) => {
                         const book = searchItem.item;
 
                         return (
-                            <Link
-                                to={`/highlights/${book.title}`}
-                                key={book.id}
-                            >
+                            <Link to={bookPath(book.title)} key={book.id}>
                                 <BookLinkItem
                                     name={book.id}
                                     handleItemClick={handleItemClick}
