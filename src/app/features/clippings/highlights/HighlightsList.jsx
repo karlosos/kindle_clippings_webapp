@@ -23,7 +23,7 @@ const HighlightsList = ({ title, highlights, bookInfoVisible }) => {
     const page = searchParams.get('page') ?? 1;
     const booksListPage = searchParams.get('booksListPage');
     const wrapperRef = useRef();
-    const stats = useMemo(() => highlightsStats(highlights), [title]);
+    const stats = useMemo(() => highlightsStats(highlights), [highlights]);
 
     const itemsPerPage = 20;
     const numPages = Math.ceil(highlights.length / itemsPerPage);

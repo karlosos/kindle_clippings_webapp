@@ -15,7 +15,7 @@ const ImportPage = () => {
     const onDemoLoad = () => {
         dispatch(loadBackup(clippings));
         dispatch(setActiveSidebarItem('dashboard'));
-        navigate('/dashboard');
+        navigate('/');
     };
 
     const onClearButtonClick = () => {
