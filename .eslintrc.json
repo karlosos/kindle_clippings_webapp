@@ -14,13 +14,8 @@
         "sourceType": "module"
     },
     "ignorePatterns": ["*.json"],
-    "plugins": ["react", "jest"],
+    "plugins": ["react"],
     "rules": {
-        "jest/no-disabled-tests": "warn",
-        "jest/no-focused-tests": "error",
-        "jest/no-identical-title": "error",
-        "jest/prefer-to-have-length": "warn",
-        "jest/valid-expect": "error",
         "react/function-component-definition": [
             0,
             {
@@ -34,16 +29,24 @@
         ],
         "no-param-reassign": [
             "error",
-            { "props": true, "ignorePropertyModificationsFor": ["state"] }
+            {
+                "props": true,
+                "ignorePropertyModificationsFor": ["state"]
+            }
         ],
         "no-use-before-define": 0,
         "import/prefer-default-export": 0,
         "import/no-extraneous-dependencies": [
             "error",
-            { "devDependencies": true }
+            {
+                "devDependencies": true
+            }
         ],
         "react/prop-types": 0,
         "arrow-body-style": 0,
         "no-unused-vars": "warn"
+    },
+    "globals": {
+        "vi": "readonly"
     }
 }
