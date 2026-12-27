@@ -1,8 +1,10 @@
+import { LibraryBigIcon } from 'lucide-react';
 import React, { useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Pagination, type PaginationProps } from 'semantic-ui-react';
 
 import { useAppSelector } from '../../../hooks';
+import EmptyLibrary from '../empty-state/EmptyLibrary';
 import BookItem from './BookItem';
 import { BooksContainer, PaginationWrapper, Wrapper } from './BooksList.style';
 
@@ -30,6 +32,10 @@ const BooksList = () => {
         });
         wrapperRef.current?.scrollTo(0, 0);
     };
+
+    if (books.length === 0) {
+        return <EmptyLibrary icon={LibraryBigIcon} title="No books yet" />;
+    }
 
     return (
         <Wrapper ref={wrapperRef}>

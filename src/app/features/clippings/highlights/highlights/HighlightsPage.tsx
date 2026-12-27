@@ -1,8 +1,61 @@
+import { BookIcon, HighlighterIcon } from 'lucide-react';
 import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { useAppSelector } from '../../../../hooks';
+import { selectIsLibraryEmpty } from '../../clippingsSlice';
+import EmptyLibrary from '../../empty-state/EmptyLibrary';
+import EmptyState from '../../empty-state/EmptyState';
+import EmptyStateLink from '../../empty-state/EmptyStateLink';
 import HighlightsList from '../HighlightsList';
+
+interface NoHighlightsProps {
+    bookTitle?: string;
+}
+
+const NoHighlights = ({ bookTitle }: NoHighlightsProps) => {
+    const isLibraryEmpty = useAppSelector(selectIsLibraryEmpty);
+    const books = useAppSelector((state) => state.clippings.books);
+
+    if (isLibraryEmpty) {
+        return (
+            <EmptyLibrary icon={HighlighterIcon} title="No highlights yet" />
+        );
+    }
+
+    const isKnownBook = books.some(
+        (book) => book.title.trim() === bookTitle?.trim(),
+    );
+    if (bookTitle && !isKnownBook) {
+        return (
+            <EmptyState
+                icon={BookIcon}
+                title="Book not found"
+                description="There are no highlights from this book in your library."
+            >
+                <EmptyStateLink to="/" sidebarItem="dashboard">
+                    Browse books
+                </EmptyStateLink>
+            </EmptyState>
+        );
+    }
+
+    return (
+        <EmptyState
+            icon={HighlighterIcon}
+            title="No highlights left"
+            description={
+                bookTitle
+                    ? 'You deleted all highlights from this book. You can still restore them.'
+                    : 'You deleted all your highlights. You can still restore them.'
+            }
+        >
+            <EmptyStateLink to="/deleted" sidebarItem="deleted">
+                View deleted highlights
+            </EmptyStateLink>
+        </EmptyState>
+    );
+};
 
 const HighlightsPage = () => {
     const { bookTitle } = useParams();
@@ -39,6 +92,7 @@ const HighlightsPage = () => {
             title={bookTitle ?? 'All highlights'}
             highlights={highlights}
             bookInfoVisible={!bookTitle}
+            emptyState={<NoHighlights bookTitle={bookTitle} />}
         />
     );
 };

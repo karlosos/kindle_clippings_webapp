@@ -51,11 +51,14 @@ test('Backup can be downloaded and restored', async () => {
         reduxState: { clippings: clippingsSimple },
     });
     await userEvent.click(screen.getByText(/import/i));
-    await userEvent.click(screen.getByText('Backup', { selector: 'button' }));
+    await userEvent.click(screen.getByText('Download backup'));
     const content = await readBlob(backup);
     expect(JSON.parse(content)).toEqual({ clippings: clippingsSimple });
 
     await userEvent.click(screen.getByText(/Delete everything/i));
+    await userEvent.click(
+        screen.getByRole('button', { name: /^Delete \d+ highlights?$/ }),
+    );
     expect(screen.queryByText('Mitologia')).not.toBeInTheDocument();
 
     await userEvent.upload(

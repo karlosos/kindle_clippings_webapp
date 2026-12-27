@@ -101,3 +101,6 @@ export default clippingsSlice.reducer;
 // Selectors
 export const selectBooksCount = (state: { clippings: ClippingsState }) =>
     state.clippings.books.length;
+
+export const selectIsLibraryEmpty = (state: { clippings: ClippingsState }) =>
+    Object.keys(state.clippings.quotes).length === 0;

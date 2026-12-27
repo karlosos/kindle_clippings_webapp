@@ -1,6 +1,11 @@
+import { BookmarkIcon } from 'lucide-react';
 import React from 'react';
 
 import { useAppSelector } from '../../../../hooks';
+import { selectIsLibraryEmpty } from '../../clippingsSlice';
+import EmptyLibrary from '../../empty-state/EmptyLibrary';
+import EmptyState from '../../empty-state/EmptyState';
+import EmptyStateLink from '../../empty-state/EmptyStateLink';
 import HighlightsList from '../HighlightsList';
 
 const FavouritesPage = () => {
@@ -22,11 +27,34 @@ const FavouritesPage = () => {
         deleted: q[1].deleted,
     }));
 
+    const isLibraryEmpty = useAppSelector(selectIsLibraryEmpty);
+
     return (
         <HighlightsList
             title="Favourites"
             highlights={highlights}
             bookInfoVisible
+            emptyState={
+                isLibraryEmpty ? (
+                    <EmptyLibrary
+                        icon={BookmarkIcon}
+                        title="No favourites yet"
+                    />
+                ) : (
+                    <EmptyState
+                        icon={BookmarkIcon}
+                        title="No favourites yet"
+                        description="Press Like on a highlight you want to come back to, and it will show up here."
+                    >
+                        <EmptyStateLink
+                            to="/highlights"
+                            sidebarItem="allhighlights"
+                        >
+                            Browse highlights
+                        </EmptyStateLink>
+                    </EmptyState>
+                )
+            }
         />
     );
 };

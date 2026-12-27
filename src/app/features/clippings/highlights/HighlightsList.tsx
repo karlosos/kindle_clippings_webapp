@@ -1,5 +1,5 @@
 import { CalendarClock, ChevronLeft, Highlighter, Timer } from 'lucide-react';
-import React, { useMemo, useRef } from 'react';
+import React, { type ReactNode, useMemo, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Pagination, type PaginationProps } from 'semantic-ui-react';
 
@@ -22,12 +22,15 @@ interface HighlightsListProps {
     title: string;
     highlights: Highlight[];
     bookInfoVisible: boolean;
+    /** Shown in place of the list when there are no highlights. */
+    emptyState: ReactNode;
 }
 
 const HighlightsList = ({
     title,
     highlights,
     bookInfoVisible,
+    emptyState,
 }: HighlightsListProps) => {
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
@@ -92,22 +95,28 @@ const HighlightsList = ({
                 </AdditionalButtons>
                 <Title as="h1">{title}</Title>
             </MainHeader>
-            <Content>
-                {highlightsFiltered.map((highlightInfo) => (
-                    <HighlightItem
-                        key={highlightInfo.id}
-                        highlightInfo={highlightInfo}
-                        isBookInfoVisible={bookInfoVisible}
-                    />
-                ))}
-            </Content>
-            <Footer>
-                <Pagination
-                    activePage={page}
-                    onPageChange={handlePaginationChange}
-                    totalPages={numPages}
-                />
-            </Footer>
+            {highlights.length === 0 ? (
+                <Content>{emptyState}</Content>
+            ) : (
+                <>
+                    <Content>
+                        {highlightsFiltered.map((highlightInfo) => (
+                            <HighlightItem
+                                key={highlightInfo.id}
+                                highlightInfo={highlightInfo}
+                                isBookInfoVisible={bookInfoVisible}
+                            />
+                        ))}
+                    </Content>
+                    <Footer>
+                        <Pagination
+                            activePage={page}
+                            onPageChange={handlePaginationChange}
+                            totalPages={numPages}
+                        />
+                    </Footer>
+                </>
+            )}
         </Wrapper>
     );
 };

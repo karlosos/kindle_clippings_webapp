@@ -1,11 +1,7 @@
+import { CircleCheckIcon } from 'lucide-react';
 import React from 'react';
-import { Statistic } from 'semantic-ui-react';
 
-import {
-    ImportedCountWrapper,
-    StatisticLabel,
-    StatisticValue,
-} from './ImportedCount.style';
+import { ImportedCountWrapper } from './ImportedCount.style';
 
 export interface HighlightsStatistics {
     numHighlights: number;
@@ -16,25 +12,20 @@ interface ImportedCountProps {
     highlightsStatistics: HighlightsStatistics;
 }
 
-const ImportedCount = ({ highlightsStatistics }: ImportedCountProps) => {
+const withUnit = (count: number, unit: string) =>
+    `${count} ${unit}${count === 1 ? '' : 's'}`;
+
+const ImportedCount = ({
+    highlightsStatistics: { numHighlights, numBooks },
+}: ImportedCountProps) => {
     return (
         <ImportedCountWrapper>
-            <span>You have already imported</span>
-            <Statistic.Group>
-                <Statistic>
-                    <StatisticValue>
-                        {highlightsStatistics.numHighlights}
-                    </StatisticValue>
-                    <StatisticLabel>Highlights</StatisticLabel>
-                </Statistic>
-                <div style={{ paddingTop: '18px' }}>From</div>
-                <Statistic>
-                    <StatisticValue>
-                        {highlightsStatistics.numBooks}
-                    </StatisticValue>
-                    <StatisticLabel>Books</StatisticLabel>
-                </Statistic>
-            </Statistic.Group>
+            <CircleCheckIcon size={16} />
+            <span>
+                You have imported{' '}
+                <strong>{withUnit(numHighlights, 'highlight')}</strong> from{' '}
+                <strong>{withUnit(numBooks, 'book')}</strong>
+            </span>
         </ImportedCountWrapper>
     );
 };

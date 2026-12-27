@@ -25,11 +25,12 @@ test('Clear all data', async () => {
     // check if there are books on sidebar
     expect(screen.getAllByText(/Chłopi/i)).toHaveLength(1); // sidebar and books list
     expect(screen.getAllByText('Mitologia')).toHaveLength(1); // sidebar and books list
-    expect(
-        screen.getByText(/Upload MyClippings.txt file/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Drop My Clippings.txt here/i)).toBeInTheDocument();
     // clear data
     await userEvent.click(screen.getByText(/Delete everything/i));
+    await userEvent.click(
+        screen.getByRole('button', { name: /^Delete \d+ highlights?$/ }),
+    );
     // books sidebar should be empty
     await waitFor(() => {
         expect(screen.queryByText(/Chłopi/i)).not.toBeInTheDocument();

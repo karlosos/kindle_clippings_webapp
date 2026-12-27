@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
@@ -14,7 +14,9 @@ Are organisms really just algorithms?
 
 test('Books are imported from an uploaded clippings file', async () => {
     const { container } = renderWithProviders(<AppContent />, {});
-    await userEvent.click(screen.getByText(/import/i));
+    await userEvent.click(
+        within(screen.getByRole('menu')).getByText(/import/i),
+    );
 
     await userEvent.upload(
         container.querySelector<HTMLInputElement>(

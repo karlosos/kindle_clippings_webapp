@@ -6,13 +6,13 @@ import {
     CopyIcon,
     XIcon,
 } from 'lucide-react';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 
+import ModalDialog from '../../layout/dialog/ModalDialog';
 import {
     AppName,
     CloseButton,
     Content,
-    Dialog,
     Legal,
     Links,
     VersionButton,
@@ -28,10 +28,6 @@ const AboutDialog = ({ onClose }: AboutDialogProps) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const [copied, setCopied] = useState(false);
 
-    useEffect(() => {
-        dialogRef.current?.showModal();
-    }, []);
-
     // Closing through the element lets the browser give focus back to the
     // button that opened the dialog. It then fires onClose, as Escape does.
     const close = () => dialogRef.current?.close();
@@ -42,15 +38,10 @@ const AboutDialog = ({ onClose }: AboutDialogProps) => {
     };
 
     return (
-        <Dialog
-            ref={dialogRef}
+        <ModalDialog
+            dialogRef={dialogRef}
             aria-labelledby="about-title"
             onClose={onClose}
-            onClick={(e) => {
-                if (e.target === e.currentTarget) {
-                    close();
-                }
-            }}
         >
             <Content>
                 <CloseButton type="button" aria-label="Close" onClick={close}>
@@ -94,7 +85,7 @@ const AboutDialog = ({ onClose }: AboutDialogProps) => {
                     </p>
                 </Legal>
             </Content>
-        </Dialog>
+        </ModalDialog>
     );
 };
 

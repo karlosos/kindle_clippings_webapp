@@ -1,8 +1,9 @@
 /* eslint-disable react/jsx-props-no-spreading */
+import { FileUpIcon } from 'lucide-react';
 import React from 'react';
 import type { DropzoneState } from 'react-dropzone';
 
-import { DropZone } from './ImportPage.style';
+import { DropZone, DropZoneHint, DropZoneTitle } from './ImportPage.style';
 
 type DragDropContainerProps = Pick<
     DropzoneState,
@@ -28,7 +29,13 @@ const DragDropContainer = ({
             {...getRootProps()}
         >
             <input {...getInputProps()} />
-            <p>Upload MyClippings.txt file</p>
+            <FileUpIcon size={32} strokeWidth={1.5} />
+            <DropZoneTitle>
+                Drop My Clippings.txt here, or click to choose it
+            </DropZoneTitle>
+            <DropZoneHint>
+                The file is in the documents folder on your Kindle.
+            </DropZoneHint>
         </DropZone>
     );
 };
