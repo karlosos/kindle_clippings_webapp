@@ -41,16 +41,11 @@ const ImportPage = () => {
         dispatch(concat(quotes));
     };
 
-    const {
-        getRootProps,
-        getInputProps,
-        isDragActive,
-        isDragAccept,
-        isDragReject,
-    } = useDropzone({
-        maxFiles: 1,
-        onDropAccepted: ([file]) => parseFile(file, setQuotes),
-    });
+    const { getRootProps, getInputProps, isDragActive, isDragReject } =
+        useDropzone({
+            maxFiles: 1,
+            onDropAccepted: ([file]) => parseFile(file, setQuotes),
+        });
 
     const backupImportInput = useRef<HTMLInputElement>(null);
 
@@ -99,7 +94,6 @@ const ImportPage = () => {
                 getRootProps={getRootProps}
                 getInputProps={getInputProps}
                 isDragActive={isDragActive}
-                isDragAccept={isDragAccept}
                 isDragReject={isDragReject}
             />
             {!isLibraryEmpty && (

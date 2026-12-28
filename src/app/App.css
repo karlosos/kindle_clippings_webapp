@@ -44,3 +44,44 @@ h1 {
 .ui.input > input:focus {
     border-color: #3e5e57;
 }
+
+/* Semantic UI's own green and red are too vivid for this app. Keep the values
+   in sync with layout/colors.ts. */
+.ui.positive.button {
+    background-color: #3e5e57;
+}
+
+.ui.positive.button:hover,
+.ui.positive.button:focus,
+.ui.positive.button:active {
+    background-color: #253834;
+}
+
+.ui.negative.button {
+    background-color: #874d45;
+}
+
+.ui.negative.button:hover,
+.ui.negative.button:focus,
+.ui.negative.button:active {
+    background-color: #6b3b35;
+}
+
+/* !important, because Semantic UI uses it for basic buttons */
+.ui.basic.negative.button {
+    color: #874d45 !important;
+    box-shadow: 0 0 0 1px #874d45 inset !important;
+}
+
+.ui.basic.negative.button:hover,
+.ui.basic.negative.button:focus,
+.ui.basic.negative.button:active {
+    color: #6b3b35 !important;
+    box-shadow: 0 0 0 1px #6b3b35 inset !important;
+}
+
+.ui.positive.button:focus-visible,
+.ui.negative.button:focus-visible {
+    outline: 2px solid #3e5e57;
+    outline-offset: 2px;
+}

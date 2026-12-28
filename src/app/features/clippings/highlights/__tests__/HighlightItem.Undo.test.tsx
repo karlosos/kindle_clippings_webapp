@@ -14,7 +14,8 @@ test('Deleted highlight can be restored from the message', async () => {
     await userEvent.click(screen.getAllByText('Delete')[0]);
     expect(screen.getAllByText('Delete')).toHaveLength(3);
 
-    await userEvent.click(await screen.findByText('UNDO'));
+    expect(await screen.findByText('Highlight deleted')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Undo' }));
 
     expect(screen.getAllByText('Delete')).toHaveLength(4);
 });
