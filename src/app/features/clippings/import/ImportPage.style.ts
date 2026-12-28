@@ -4,21 +4,17 @@ import Colors from '../../../layout/colors';
 
 interface DropZoneProps {
     $isDragActive: boolean;
-    $isDragAccept: boolean;
     $isDragReject: boolean;
 }
 
 const getColorDropZoneBorderColor = (props: DropZoneProps) => {
-    if (props.$isDragAccept) {
-        return '#00e676';
-    }
     if (props.$isDragReject) {
-        return '#ff1744';
+        return Colors.danger;
     }
     if (props.$isDragActive) {
-        return '#2196f3';
+        return Colors.accent;
     }
-    return '#d0d9db';
+    return Colors.border;
 };
 
 export const DropZone = styled.div<DropZoneProps>`
@@ -28,7 +24,8 @@ export const DropZone = styled.div<DropZoneProps>`
     padding: 32px 20px;
     border: 2px dashed ${(props) => getColorDropZoneBorderColor(props)};
     border-radius: 8px;
-    background-color: #fafafa;
+    background-color: ${(props) =>
+        props.$isDragActive ? Colors.backgroundTinted : '#fafafa'};
     color: #3e5e57;
     text-align: center;
     cursor: pointer;

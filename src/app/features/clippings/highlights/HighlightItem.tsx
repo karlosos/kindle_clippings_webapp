@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unstable-nested-components */
 import copy from 'clipboard-copy';
 import {
     BookmarkMinusIcon,
@@ -12,7 +11,7 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { toast, type ToastContentProps } from 'react-toastify';
+import { toast } from 'react-toastify';
 
 import { useAppDispatch } from '../../../hooks';
 import bookPath from '../bookPath';
@@ -31,30 +30,8 @@ import {
     Item,
     Location,
     Quote,
-    UndoLink,
 } from './HighlightItem.style';
-
-interface UndoProps extends Partial<Pick<ToastContentProps, 'closeToast'>> {
-    action: string;
-    onUndo: () => void;
-}
-
-// closeToast is passed in by react-toastify
-const Undo = ({ action, onUndo, closeToast }: UndoProps) => {
-    const handleClick = () => {
-        onUndo();
-        closeToast?.();
-    };
-
-    return (
-        <div>
-            <h3>
-                Highlight {action}{' '}
-                <UndoLink onClick={handleClick}>UNDO</UndoLink>
-            </h3>
-        </div>
-    );
-};
+import UndoToast from './UndoToast';
 
 interface HighlightItemProps {
     highlightInfo: Highlight;
@@ -85,11 +62,12 @@ const HighlightItem = ({
 
     const onDeleteClick = () => {
         dispatch(toggleDeleted(highlightInfo.id));
-        if (highlightInfo.deleted) {
-            toast(<Undo action="Restored" onUndo={onUndoDeleteClick} />);
-        } else {
-            toast(<Undo action="Deleted" onUndo={onUndoDeleteClick} />);
-        }
+        toast(
+            <UndoToast
+                action={highlightInfo.deleted ? 'restored' : 'deleted'}
+                onUndo={onUndoDeleteClick}
+            />,
+        );
     };
 
     const onUndoDeleteClick = () => {

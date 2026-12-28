@@ -7,24 +7,18 @@ import { DropZone, DropZoneHint, DropZoneTitle } from './ImportPage.style';
 
 type DragDropContainerProps = Pick<
     DropzoneState,
-    | 'getRootProps'
-    | 'getInputProps'
-    | 'isDragActive'
-    | 'isDragAccept'
-    | 'isDragReject'
+    'getRootProps' | 'getInputProps' | 'isDragActive' | 'isDragReject'
 >;
 
 const DragDropContainer = ({
     getRootProps,
     getInputProps,
     isDragActive,
-    isDragAccept,
     isDragReject,
 }: DragDropContainerProps) => {
     return (
         <DropZone
             $isDragActive={isDragActive}
-            $isDragAccept={isDragAccept}
             $isDragReject={isDragReject}
             {...getRootProps()}
         >

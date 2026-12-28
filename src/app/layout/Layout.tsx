@@ -1,9 +1,9 @@
 import React, { type PropsWithChildren } from 'react';
-import { ToastContainer } from 'react-toastify';
 
 import Header from './header/Header';
 import { Container } from './Layout.style';
 import Sidebar from './sidebar/Sidebar';
+import Toasts from './toasts/Toasts';
 
 const Layout = ({ children }: PropsWithChildren) => {
     // TODO: simplify this tree
@@ -20,7 +20,7 @@ const Layout = ({ children }: PropsWithChildren) => {
                 <article>{children}</article>
             </main>
             <footer />
-            <ToastContainer />
+            <Toasts />
         </Container>
     );
 };

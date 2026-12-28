@@ -89,8 +89,3 @@ export const Favourite = styled(Action)`
 export const Delete = styled(Action)``;
 
 export const Copy = styled(Action)``;
-
-export const UndoLink = styled.span`
-    color: black;
-    text-decoration: underline;
-`;
